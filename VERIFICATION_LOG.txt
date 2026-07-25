@@ -1,0 +1,69 @@
+k= 10 E=  1 n=75601 m=7 Q=10 regular=1 exceptional=1 boxes=10 collision_at=7 failure_p=2 bad=[1] direct=[1]
+k= 13 E=  1 n=56216161 m=385 Q=13 regular=3 exceptional=1 boxes=2197 collision_at=385 failure_p=2 bad=[1] direct=[1]
+k= 16 E=  1 n=86486401 m=1001 Q=16 regular=3 exceptional=1 boxes=4096 collision_at=1001 failure_p=2 bad=[1] direct=[1]
+k= 19 E=  1 n=79615055521 m=85085 Q=19 regular=5 exceptional=1 boxes=2476099 collision_at=85085 failure_p=2 bad=[1] direct=[1]
+k= 23 E=  1 n=2709239813281 m=146965 Q=23 regular=5 exceptional=2 boxes=6436343 collision_at=146965 failure_p=2 bad=[1] direct=[1]
+k= 60 E= 14 n=6973099908903451260584832949383172512960014 m=3 Q=5 regular=1 exceptional=10 boxes=5 collision_at=3 failure_p=2 bad=[14] direct=[14]
+k=100 E= 21 n=3270779541530178410390875382100162849737613814323258208339833283472640021 m=1 Q=5 regular=1 exceptional=16 boxes=5 collision_at=1 failure_p=2 bad=[21] direct=[21]
+k=125 E= 25 n=61433045155187260626145201983997088331632737745310362565144997758663766662522612000025 m=15 Q=5 regular=3 exceptional=18 boxes=125 collision_at=16 failure_p=2 bad=[25] direct=None
+k=150 E= 29 n=16462357993784742219555007424245930642846955088927938416157546416586457183372300408655074743436010694400029 m=53 Q=6 regular=3 exceptional=22 boxes=216 collision_at=53 failure_p=2 bad=[29] direct=None
+k=175 E= 33 n=907930744588343782856029981774637551007749892537778533028551817883119499914354366934769694272738122766429144407953600033 m=62 Q=6 regular=6 exceptional=23 boxes=46656 collision_at=81 failure_p=2 bad=[33] direct=None
+k=200 E= 37 n=2224006103474641337476142036026350062168387273431431490864054782308132864959471911984800481472518731112197478506453651701109052392598159558624000037 m=155 Q=6 regular=5 exceptional=29 boxes=7776 collision_at=157 failure_p=2 bad=[37] direct=None
+k=250 E= 45 n=1259673630431992655164305780391312276711870928131922455351427651408337544784377741327619920322925512321697517854080056466199065193969945710469101778566259091363223159760000045 m=485 Q=6 regular=7 exceptional=32 boxes=279936 collision_at=1610 failure_p=2 bad=[45] direct=None
+CMD: python3 verify.py --k 4 --direct-comb
+k=  4 E=  2 n=74 m=1 Q=2 regular=0 exceptional=1 boxes=1 collision_at=1 failure_p=2 bad=[2] direct=[2]
+---
+CMD: python3 verify.py --k 5 --direct-comb
+k=  5 E=  2 n=1802 m=1 Q=3 regular=0 exceptional=2 boxes=1 collision_at=1 failure_p=2 bad=[2] direct=[2]
+---
+CMD: python3 verify.py --k 30 --E 8 --direct-comb
+k= 30 E=  8 n=6457926418504637076008 m=1 Q=4 regular=0 exceptional=6 boxes=1 collision_at=1 failure_p=2 bad=[8] direct=[8]
+---
+CMD: python3 verify.py --k 50 --E 12 --direct-comb
+k= 50 E= 12 n=1154891394816897005531813086911934560012 m=1 Q=5 regular=0 exceptional=10 boxes=1 collision_at=1 failure_p=2 bad=[12] direct=[12]
+---
+CMD: python3 verify.py --k 300 --E 52
+
+STDERR: Traceback (most recent call last):
+  File "/tmp/erdos1063-upper-bound/verify.py", line 387, in <module>
+    main()
+  File "/tmp/erdos1063-upper-bound/verify.py", line 382, in main
+    con = construct(args.k, E, args.max_boxes)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/erdos1063-upper-bound/verify.py", line 254, in construct
+    m, Q, box_bound, collision_step = pigeonhole_multiplier(
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/erdos1063-upper-bound/verify.py", line 232, in pigeonhole_multiplier
+    raise RuntimeError(
+RuntimeError: literal pigeonhole search needs 10,077,696 boxes; raise --max-boxes or use a larger E
+---
+CMD: python3 verify.py --k 500 --E 80
+
+STDERR: Traceback (most recent call last):
+  File "/tmp/erdos1063-upper-bound/verify.py", line 387, in <module>
+    main()
+  File "/tmp/erdos1063-upper-bound/verify.py", line 382, in main
+    con = construct(args.k, E, args.max_boxes)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/erdos1063-upper-bound/verify.py", line 254, in construct
+    m, Q, box_bound, collision_step = pigeonhole_multiplier(
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/erdos1063-upper-bound/verify.py", line 232, in pigeonhole_multiplier
+    raise RuntimeError(
+RuntimeError: literal pigeonhole search needs 33,232,930,569,601 boxes; raise --max-boxes or use a larger E
+---
+CMD: python3 verify.py --k 1000 --E 144
+
+STDERR: Traceback (most recent call last):
+  File "/tmp/erdos1063-upper-bound/verify.py", line 387, in <module>
+    main()
+  File "/tmp/erdos1063-upper-bound/verify.py", line 382, in main
+    con = construct(args.k, E, args.max_boxes)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/erdos1063-upper-bound/verify.py", line 254, in construct
+    m, Q, box_bound, collision_step = pigeonhole_multiplier(
+                                      ^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/erdos1063-upper-bound/verify.py", line 232, in pigeonhole_multiplier
+    raise RuntimeError(
+RuntimeError: literal pigeonhole search needs 2,651,730,845,859,653,471,779,023,381,601 boxes; raise --max-boxes or use a larger E
+---
